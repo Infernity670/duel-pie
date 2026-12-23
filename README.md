@@ -1,43 +1,95 @@
-# Duel Pie · V1
+# Duel Pie · Yu-Gi-Oh! Tournament Deck Breakdown Generator
 
-面向卡店与游戏王赛事组织者的卡组分布图编辑器。粘贴报名名单，检查代表卡和数量，导出 **3600 × 2200 横版 PNG**。在「赛事信息」展开「店铺名称与 Logo」，可添加自己的店名和标志。默认导出图不带店铺标志。支持手机和电脑，运行时无需后端或在线查卡。
+Turn deck counts from your local tournament into a **3600 × 2200 PNG pie chart**. Add your store name and logo, then share the results with players. Duel Pie runs offline in a browser on mobile or desktop.
 
-[下载 V1 单文件版](https://github.com/Infernity670/duel-pie/releases/tag/V1) · [开源许可](LICENSE) · [第三方资源](NOTICE.md)
+[![Download Duel Pie V1 as a single HTML file](docs/download.svg)](https://github.com/Infernity670/duel-pie/releases/download/V1/duel-pie-V1.html)
 
-## 中文 / English
+**V1** · 15.6 MB · English / 中文 · No account required · [中文说明](#中文说明) · [Release notes](https://github.com/Infernity670/duel-pie/releases/tag/V1)
 
-点击右上角 **English / 中文** 切换界面和导出图的固定文字。浏览器会记住偏好，输入的店名、赛事名和卡组名会保留原文。
+![Yu-Gi-Oh! deck breakdown for a sample 24-player local tournament, with eight decks and their player counts](docs/deck-breakdown.jpg)
 
-Duel Pie is an offline Yu-Gi-Oh! tournament chart editor for local game stores. Download the HTML file from [V1](https://github.com/Infernity670/duel-pie/releases/tag/V1), open it in a browser, and select **English**. Set your store name and logo under Event. Paste a list such as \`Blue-Eyes 2, Branded 3, Sky Striker\`. Upload your own art or import a local library ZIP. Preview and export a 3600 × 2200 PNG. The catalog uses Chinese names and aliases. The public download contains no card artwork.
+*Sample event with 24 players and eight decks. The example uses custom geometric images. The public download includes no card artwork. You can export with plain fills or upload images you have permission to use.*
 
-## 第一次使用
+## Make your first chart
 
-1. 在 Releases 下载 `duel-pie-V1.html`，用支持本地 HTML 脚本的浏览器打开。聊天软件内置预览可能无法运行脚本。
-2. 点击「批量粘贴」，试试下面这行。确认合并结果，选择替换示例数据或追加。
+1. Open the [downloaded HTML](https://github.com/Infernity670/duel-pie/releases/download/V1/duel-pie-V1.html) in a browser that runs JavaScript in local files. Select **English** at the top right.
+2. Choose **Paste list**, paste the line below and select **Replace list** to discard the sample entries.
 
    ```text
-   耀圣3，光与暗3（烙印1，小丑2），霍普2，杀手旋律2，K9魔术师，闪刀姬 2份，烙印×3
+   Blue-Eyes 7, Branded 5, HERO 4, Yubel 3, K9 2, Labrynth, Tenpai, Sky Striker
    ```
 
-3. 公开版提供 392 个卡组及构筑主题的索引，**不含游戏王卡图**。可点击卡组旁的图标逐张上传，或点「导入本机图库」选择自己的 V1 图库 ZIP。未配图时仍可使用色块导出。
-4. 点选图片焦点或使用自动构图。根据需要勾选 Others，或一键合并数量为 1 的卡组。Others 固定在左侧，可替换图片。
-5. 在「图表预览」中点图放大。卡组较多时可启用编号、附大字名单，保存当前页或打包全部 PNG。
+3. Check that the total is **24**. Under **Event**, set your tournament name and date. Open **Store name & logo** to add your branding.
+4. Select **Preview** on mobile, then **Export PNG**. To use plain fills, confirm the missing artwork prompt.
 
-逗号和换行均可分隔条目，未写数量按 1 计，括号内备注不计数。含数字的英文名建议用空格明确数量，如 `K9 2`。混合卡组优先采用最后一个识别到的系列。自动焦点对机械、多人或非人形图可能不准确，可手动点选覆盖。
+Use commas or line breaks between decks. A missing count means one player. Separate names and counts with a space, especially for names ending in digits. For example, `K9 2` means two K9 players.
 
-## 数据与备份
+### Used Duel Pie at your store?
 
-草稿、上传图、导入的图库和最近 30 场归档保存在当前浏览器的 IndexedDB。移动文件、清理浏览器或换设备可能导致记录不可用。请定期在「历史与备份」中下载本场 JSON。备份会包含本场手动上传的图片，完整图库需另行导入。支持导入旧版赛事备份。店名与 Logo 在本机单独保存，不随赛事备份转移。
+[Share an optional store check-in](https://github.com/Infernity670/duel-pie/issues/new?template=store-usage.yml) if you made a chart with real tournament data. One report per store helps us count stores without tracking anything in the editor.
 
-## 本地开发
+**GitHub sign-in is required for feedback. Your username and answers will be public.** A country or region, a store nickname and a confirmation are enough. Please keep player names, contact details, screenshots and backups private.
 
-直接打开 `index.html` 或在项目目录运行 `python -m http.server 8000 --bind 127.0.0.1`，浏览器访问 `http://127.0.0.1:8000`。如本地文件模式限制字体加载，请使用打包后的单文件。
+## FAQ
 
-| 命令 | 用途 |
+**Can I use English deck names without a card library?**
+
+Yes. Enter names exactly as you want them printed. The 392-entry index mainly uses Chinese names and aliases. Switching languages changes the controls and fixed chart text, while keeping your deck and event names.
+
+**How do I add artwork or adjust a crop?**
+
+Tap a deck thumbnail to upload an image. Use **Set focal point** to choose what stays visible, or import your own [V1 library ZIP](#local-art-library). Automatic framing can miss faces in complex illustrations.
+
+**How do I keep a large tournament chart readable?**
+
+Use **Add to Others** for selected decks or **Group single entries** for all one-player decks. Others stays on the left. Enable **Large-print list** for a full breakdown, then **Export all** to save multiple PNGs in one ZIP.
+
+**Why does my phone only show a file preview?**
+
+A chat or file manager preview may block scripts. Save the HTML and open it in a browser that supports local HTML. If the file still opens as text or a static page, try another compatible browser or desktop.
+
+**How do I move an event to another device?**
+
+Use **History & backup** to download the event JSON and import it on the other device. Backups include manually uploaded deck images. Transfer the art library separately and set the store logo again. Browser storage can be cleared, so save a backup after each event.
+
+## 中文说明
+
+Duel Pie 是给卡店和赛事组织者使用的游戏王店赛卡组分布图生成器。支持手机和电脑，打开后可离线制作 **3600 × 2200 PNG**，无需注册。
+
+[直接下载 V1 单文件版](https://github.com/Infernity670/duel-pie/releases/download/V1/duel-pie-V1.html) · [版本说明](https://github.com/Infernity670/duel-pie/releases/tag/V1)
+
+1. 用能运行本地 HTML 脚本的浏览器打开文件。若聊天软件只能预览，请先保存到本机。
+2. 点「批量粘贴」，输入下面这行，检查识别结果后点「替换名单」。
+
+   ```text
+   青眼 7，烙印 5，HERO 4，尤贝尔 3，K9 2，拉比林斯，天杯龙，闪刀姬
+   ```
+
+3. 确认总数为 **24**。在「赛事信息」中填写比赛名称和日期，可展开「店铺名称与 Logo」加入店标。
+4. 公开版不含卡图。可直接确认使用色块导出，也可点击卡组缩略图上传有权使用的图片，点选焦点或导入自备图库。上方样图使用自制几何图案。
+5. 卡组较多时，可合并数量为 1 的卡组到左侧 Others，或勾选「附大字名单」。在「图表预览」中导出单张 PNG 或全部分页 ZIP。
+
+逗号和换行都能分隔条目，未写数量按 1 计，括号内备注不计数。含数字的英文名建议用空格明确数量，如 `K9 2`。混合卡组按最后一个已识别字段匹配。界面可随时切换中英文，输入的店名、比赛名和卡组名保留原文。
+
+**自愿反馈**　如果你已用真实店赛数据制图，欢迎[登记一次店铺使用情况](https://github.com/Infernity670/duel-pie/issues/new?template=store-usage.yml)。提交需要登录 GitHub，用户名和反馈内容会公开。填写国家或地区、店铺代号并确认使用即可，无需真实店名、参赛名单或截图。
+
+### 数据与备份
+
+草稿、上传图、导入的图库和最近 30 场归档保存在当前浏览器的 IndexedDB。移动文件、清理浏览器或换设备可能导致记录不可用。请在「历史与备份」中下载本场 JSON。备份包含本场手动上传的图片，完整图库需另行导入。支持导入旧版赛事备份。店名与 Logo 在本机单独保存，不随赛事备份转移。
+
+## Development · 本地开发
+
+Open `index.html` or run `python -m http.server 8000 --bind 127.0.0.1` from the project root and visit [localhost](http://127.0.0.1:8000). If local font loading is blocked, use the standalone HTML build.
+
+| Command | Purpose |
 | --- | --- |
-| `node --test tests/*.test.cjs` | 运行测试，推荐 Node.js 22 或更新版本 |
-| `python scripts/build.py` | 使用 Python 3 标准库生成公开单文件，始终排除卡图 |
-| `python scripts/build.py --local` | 从本机 art 目录生成含图单文件和可导入的 duel-pie-art-V1.zip |
+| `node --test tests/*.test.cjs` | Run the test suite with Node.js 22+ · 运行测试 |
+| `python scripts/build.py` | Build the public HTML without card art · 生成公开版 |
+| `python scripts/build.py --local` | Build a private HTML and `duel-pie-art-V1.zip` from local artwork · 生成本机含图版与图库 |
+
+### Local art library
+
+Supply images you can use at the exact paths in `catalog.json`. The 392 themes share 386 files. Run the local build above and import the ZIP from `dist/`. The importer checks known paths and formats before replacing the library. Keep art, event backups and generated builds out of public commits.
 
 ### 自备图库
 
@@ -50,4 +102,8 @@ Duel Pie is an offline Yu-Gi-Oh! tournament chart editor for local game stores. 
 - `catalog.json` 与 `catalog.js` 分别供工具和浏览器读取，更新时需保持一致。匹配逻辑位于 `catalog-tools.js`。
 - `face.js` 在设备本地检测候选焦点，`export-font.js` 加载统一导出字体。
 
-本项目采用 MIT 许可。卡图、商标和第三方组件遵循各自授权。
+## License · 许可
+
+[MIT](LICENSE) for the original code. See [third-party notices](NOTICE.md) for fonts, libraries and trademarks. Duel Pie is an unofficial community tool and is not affiliated with KONAMI.
+
+本项目原创代码采用 MIT 许可。卡图、商标和第三方组件遵循各自授权。
