@@ -1,0 +1,37 @@
+name: "Store check-in · 店赛使用反馈"
+description: "Tell us your store made a chart for a real event. One public report per store. 每家卡店自愿提交一次即可。"
+title: "[Store check-in] "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for using Duel Pie. **This report and your GitHub username will be public.** It is optional and does not affect the app. Please leave out player details, contact information, deck lists, backups and screenshots. If you run several stores, use a different nickname for each location.
+
+        感谢使用 Duel Pie。**反馈内容和 GitHub 用户名会公开显示。** 提交完全自愿，不影响使用。请勿附上选手信息、联系方式、参赛名单、备份或截图。每家分店使用不同代号即可。
+  - type: input
+    id: region
+    attributes:
+      label: Country or region / 国家或地区
+      placeholder: "Canada"
+    validations:
+      required: true
+  - type: input
+    id: store
+    attributes:
+      label: Store nickname / 店铺代号
+      description: "A made-up name is fine. Use the same nickname if updating a previous report. 可用自选代号，无需真实店名。"
+      placeholder: "Maple-42"
+    validations:
+      required: true
+  - type: checkboxes
+    id: event
+    attributes:
+      label: Real event / 实际使用
+      options:
+        - label: "Our store used actual tournament counts to make a Duel Pie chart in the past 30 days. 我们店在过去 30 天内已用真实比赛数据制作了至少一张饼图。"
+          required: true
+  - type: markdown
+    attributes:
+      value: |
+        Please update your existing issue if you already checked in. For bugs, open a separate issue.
+        如果这家店已反馈过，请更新原记录。软件问题请单独提交。
