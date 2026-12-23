@@ -1,0 +1,17 @@
+# Private local assets, backups and generated HTML
+/art/
+/dist/
+*.zip
+*.bg.json
+*.duel.json
+*.png
+*.jpg
+*.jpeg
+*.webp
+*.gif
+*.html
+!index.html
+.env*
+node_modules/
+.DS_Store
+Thumbs.db
